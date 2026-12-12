@@ -290,17 +290,21 @@ public class Fixture private constructor(
                     .map { it.hostPort }
                     .distinct()
             when {
-                published.isEmpty() -> throw FixtureError.PortNotPublished(service, containerPort)
+                published.isEmpty() -> {
+                    throw FixtureError.PortNotPublished(service, containerPort)
+                }
 
-                published != listOf(chosen) -> throw FixtureError.PortMismatch(
-                    service,
-                    containerPort,
-                    chosen,
-                    published.first {
-                        it !=
-                            chosen
-                    },
-                )
+                published != listOf(chosen) -> {
+                    throw FixtureError.PortMismatch(
+                        service,
+                        containerPort,
+                        chosen,
+                        published.first {
+                            it !=
+                                chosen
+                        },
+                    )
+                }
             }
         }
     }
